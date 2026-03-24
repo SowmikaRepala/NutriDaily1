@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NutriDaily</string>
+
+    <!-- ── Login Screen ── -->
+    <string name="tagline">YOUR WELLNESS COMPANION</string>
+    <string name="app_icon_desc">App icon</string>
+    <string name="toggle_password_desc">Toggle password visibility</string>
+    <string name="tab_login">Login</string>
+    <string name="tab_signup">Sign Up</string>
+    <string name="welcome_back">Welcome back</string>
+    <string name="welcome_subtitle">Track your nutrition, nourish your life</string>
+    <string name="label_email">EMAIL</string>
+    <string name="label_password">PASSWORD</string>
+    <string name="hint_email">you@example.com</string>
+    <string name="hint_password">Enter your password</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="btn_sign_in">Sign In</string>
+    <string name="divider_text">or continue with</string>
+    <string name="btn_google">G  Google</string>
+    <string name="btn_apple">Apple</string>
+    <string name="no_account">Don\'t have an account? </string>
+    <string name="sign_up_free">Sign up free</string>
+
+    <!-- ── Home Screen ── -->
+    <string name="good_morning">Good morning,</string>
+    <string name="user_name">User</string>
+    <string name="calories_today">CALORIES TODAY</string>
+    <string name="kcal_of_2000">kcal of 2000</string>
+    <string name="label_protein">Protein</string>
+    <string name="label_fiber">Fiber</string>
+    <string name="label_carbs">Carbs</string>
+    <string name="label_fat">Fat</string>
+    <string name="todays_intake">Today\'s intake</string>
+    <string name="calories_label">Calories</string>
+    <string name="protein_label">Protein</string>
+    <string name="fiber_label">Fiber</string>
+    <string name="scan_food">Scan Food</string>
+    <string name="scan_food_sub">Barcode or label</string>
+    <string name="scan_food_desc">Open food scanner</string>
+    <string name="recommendations">Recommendations</string>
+    <string name="recommendations_sub">Health insights</string>
+    <string name="recommendations_desc">View health recommendations</string>
+    <string name="recent_meals">Recent meals</string>
+    <string name="see_all">See all</string>
+    <string name="no_meals_yet">No meals logged yet.\nTap Scan Food to add one!</string>
+    <string name="no_meals_desc">No meals icon</string>
+
+    <!-- ── Scan Food Screen ── -->
+    <string name="scan_food_title">Food Scanner</string>
+    <string name="scan_subtitle">Take a photo of your meal</string>
+    <string name="back_desc">Go back</string>
+    <string name="food_photo_desc">Food photo</string>
+    <string name="camera_placeholder_desc">Camera preview</string>
+    <string name="camera_preview_text">Camera preview will appear here\nafter tapping Start Scanning</string>
+
+    <!-- Plate Analyzer Tab -->
+    <string name="tab_plate">📸 Plate Analyzer</string>
+    <string name="plate_tip_title">Snap your full meal plate</string>
+    <string name="plate_tip_body">AI detects all foods at once — no typing needed</string>
+    <string name="plate_placeholder">Take a photo of your meal\nAI will identify everything</string>
+    <string name="take_photo">Take Photo</string>
+    <string name="retake_photo">Retake Photo</string>
+    <string name="from_gallery">From Gallery</string>
+    <string name="analyze_plate">🤖 Analyze My Plate</string>
+    <string name="ai_detected_all">AI DETECTED ALL FOODS</string>
+    <string name="total_nutrition">TOTAL NUTRITION (selected items)</string>
+    <string name="add_all_to_intake">Add All to Today\'s Intake</string>
+
+    <!-- Manual Entry Tab -->
+    <string name="tab_manual">Manual Entry</string>
+    <string name="enter_food_name">FOOD NAME</string>
+    <string name="manual_hint">e.g. Idli, Dosa, Biryani, Apple…</string>
+    <string name="try_examples">Try an example:</string>
+    <string name="get_nutrition_info">Get Nutrition Info</string>
+
+    <!-- Scan steps -->
+    <string name="how_to_scan">How to scan</string>
+    <string name="scan_step_1">Point camera at your food</string>
+    <string name="scan_step_2">Hold steady inside the green frame</string>
+    <string name="scan_step_3">Tap Analyze — AI does the rest</string>
+    <string name="start_scanning">Start Scanning</string>
+    <string name="enter_manually">Enter food name manually instead</string>
+
+    <!-- Result card -->
+    <string name="analyze_with_ai">Analyze with AI</string>
+    <string name="analyzing_food">Analyzing your food...</string>
+    <string name="ai_detected">AI DETECTED</string>
+    <string name="how_much_ate">HOW MUCH DID YOU EAT?</string>
+    <string name="quantity_hint">e.g. 100</string>
+    <string name="per_100g">Per 100g</string>
+    <string name="add_to_intake">Add to Today\'s Intake</string>
+    <string name="scan_again">Scan Another Food</string>
+
+</resources>

@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0D1A0F"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- TOP BAR -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="52dp"
+            android:paddingBottom="16dp">
+
+            <ImageButton
+                android:id="@+id/backButton"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_card_rounded_top"
+                android:src="@android:drawable/ic_menu_revert"
+                android:contentDescription="@string/back_desc"
+                android:layout_marginEnd="12dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/scan_food_title"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#E8F5E9"/>
+        </LinearLayout>
+
+        <!-- TABS -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_card_rounded_top"
+            android:padding="4dp">
+
+            <TextView
+                android:id="@+id/tabPlate"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="@string/tab_plate"
+                android:textSize="13sp"
+                android:textColor="#FFFFFF"
+                android:gravity="center"
+                android:background="@drawable/bg_button_gradient"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <TextView
+                android:id="@+id/tabManual"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="@string/tab_manual"
+                android:textSize="13sp"
+                android:textColor="#7CB87F"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"/>
+
+        </LinearLayout>
+
+        <!-- PLATE SECTION -->
+        <LinearLayout
+            android:id="@+id/plateSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="visible">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="260dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_card_rounded_top">
+
+                <LinearLayout
+                    android:id="@+id/cameraPlaceholder"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:src="@android:drawable/ic_menu_camera"
+                        app:tint="#2E5233"
+                        android:contentDescription="@string/camera_placeholder_desc"
+                        android:layout_marginBottom="10dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/camera_preview_text"
+                        android:textSize="13sp"
+                        android:textColor="#5A8060"
+                        android:gravity="center"/>
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/foodImageView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone"
+                    android:contentDescription="@string/food_photo_desc"/>
+            </FrameLayout>
+
+            <Button android:id="@+id/takePhotoButton" android:layout_width="match_parent"
+                android:layout_height="56dp" android:text="@string/take_photo"
+                android:textSize="15sp" android:textColor="#FFFFFF" android:fontFamily="sans-serif-medium"
+                android:background="@drawable/bg_button_gradient" android:stateListAnimator="@null"
+                android:elevation="0dp" android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp" android:layout_marginBottom="10dp"/>
+
+            <Button android:id="@+id/analyzeButton" android:layout_width="match_parent"
+                android:layout_height="52dp" android:text="@string/analyze_with_ai"
+                android:textSize="15sp" android:textColor="#FFFFFF"
+                android:background="@drawable/bg_button_gradient" android:stateListAnimator="@null"
+                android:elevation="0dp" android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp" android:layout_marginBottom="10dp"
+                android:visibility="gone"/>
+
+            <TextView android:id="@+id/galleryButton" android:layout_width="wrap_content"
+                android:layout_height="48dp" android:layout_gravity="center_horizontal"
+                android:gravity="center" android:text="@string/from_gallery"
+                android:textSize="13sp" android:textColor="#4CAF50"
+                android:layout_marginBottom="16dp" android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp" android:clickable="true" android:focusable="true"/>
+        </LinearLayout>
+
+        <!-- MANUAL SECTION -->
+        <LinearLayout
+            android:id="@+id/manualSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:visibility="gone">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/enter_food_name" android:textSize="13sp"
+                android:textColor="#7CB87F" android:layout_marginBottom="8dp"/>
+
+            <EditText android:id="@+id/manualFoodInput" android:layout_width="match_parent"
+                android:layout_height="56dp" android:hint="@string/manual_hint"
+                android:textColorHint="#3A5C3D" android:textColor="#E8F5E9" android:textSize="15sp"
+                android:background="@drawable/bg_input_field" android:paddingStart="16dp"
+                android:paddingEnd="16dp" android:inputType="textCapSentences"
+                android:imeOptions="actionDone" android:layout_marginBottom="16dp"/>
+
+            <Button android:id="@+id/manualAnalyzeButton" android:layout_width="match_parent"
+                android:layout_height="56dp" android:text="@string/get_nutrition_info"
+                android:textSize="15sp" android:textColor="#FFFFFF" android:fontFamily="sans-serif-medium"
+                android:background="@drawable/bg_button_gradient" android:stateListAnimator="@null"
+                android:elevation="0dp" android:layout_marginBottom="16dp"/>
+        </LinearLayout>
+
+        <!-- LOADING -->
+        <LinearLayout android:id="@+id/loadingView" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center"
+            android:layout_marginStart="20dp" android:layout_marginEnd="20dp"
+            android:layout_marginBottom="16dp" android:background="@drawable/bg_card_rounded_top"
+            android:padding="24dp" android:visibility="gone">
+            <ProgressBar android:layout_width="40dp" android:layout_height="40dp"
+                android:indeterminateTint="#4CAF50" android:layout_marginBottom="12dp"/>
+            <TextView android:id="@+id/loadingText" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/analyzing_food"
+                android:textSize="14sp" android:textColor="#7CB87F"/>
+        </LinearLayout>
+
+        <!-- PLATE RESULT CARD (Added missing section) -->
+        <LinearLayout android:id="@+id/plateResultCard" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical"
+            android:layout_marginStart="20dp" android:layout_marginEnd="20dp"
+            android:layout_marginBottom="16dp" android:background="@drawable/bg_card_rounded_top"
+            android:padding="20dp" android:visibility="gone">
+
+            <TextView android:id="@+id/mealNameText" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/ai_detected_all"
+                android:textSize="11sp" android:textColor="#4CAF50" android:letterSpacing="0.05"
+                android:layout_marginBottom="12dp"/>
+
+            <LinearLayout android:id="@+id/detectedFoodsContainer"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:layout_marginBottom="16dp"/>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="#1E3321" android:layout_marginBottom="16dp"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/total_nutrition" android:textSize="11sp"
+                android:textColor="#5A8060" android:layout_marginBottom="10dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="20dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/plateTotalCalories" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="0 kcal"
+                        android:textSize="18sp" android:textStyle="bold" android:textColor="#E8F5E9"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/calories_label" android:textSize="10sp" android:textColor="#7CB87F"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/plateTotalProtein" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="0g"
+                        android:textSize="18sp" android:textStyle="bold" android:textColor="#4CAF50"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/label_protein" android:textSize="10sp" android:textColor="#7CB87F"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/plateTotalCarbs" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="0g"
+                        android:textSize="18sp" android:textStyle="bold" android:textColor="#FFA726"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/label_carbs" android:textSize="10sp" android:textColor="#7CB87F"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/plateTotalFat" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="0g"
+                        android:textSize="18sp" android:textStyle="bold" android:textColor="#EF5350"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/label_fat" android:textSize="10sp" android:textColor="#7CB87F"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <Button android:id="@+id/addAllButton" android:layout_width="match_parent"
+                android:layout_height="52dp" android:text="@string/add_all_to_intake"
+                android:textSize="15sp" android:textColor="#FFFFFF"
+                android:background="@drawable/bg_button_gradient"
+                android:stateListAnimator="@null" android:elevation="0dp"/>
+        </LinearLayout>
+
+        <!-- SINGLE RESULT CARD (Manual) -->
+        <LinearLayout android:id="@+id/resultCard" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical"
+            android:layout_marginStart="20dp" android:layout_marginEnd="20dp"
+            android:layout_marginBottom="12dp" android:background="@drawable/bg_card_rounded_top"
+            android:padding="20dp" android:visibility="gone">
+
+            <TextView android:id="@+id/foodNameText" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="" android:textSize="20sp"
+                android:textStyle="bold" android:textColor="#E8F5E9" android:layout_marginBottom="2dp"/>
+
+            <TextView android:id="@+id/sourceLabel" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="" android:textSize="11sp"
+                android:textColor="#4CAF50" android:layout_marginBottom="16dp"/>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="#1E3321" android:layout_marginBottom="16dp"/>
+
+            <!-- Quantity input -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/how_much_ate" android:textSize="12sp"
+                android:textColor="#7CB87F" android:layout_marginBottom="8dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+
+                <EditText android:id="@+id/quantityInput" android:layout_width="0dp"
+                    android:layout_height="48dp" android:layout_weight="1"
+                    android:hint="@string/quantity_hint" android:textColorHint="#3A5C3D"
+                    android:textColor="#E8F5E9" android:textSize="15sp"
+                    android:background="@drawable/bg_input_field"
+                    android:paddingStart="16dp" android:paddingEnd="16dp"
+                    android:inputType="numberDecimal" android:imeOptions="actionDone"
+                    android:layout_marginEnd="8dp"/>
+
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="48dp"
+                    android:orientation="horizontal" android:background="@drawable/bg_card_rounded_top"
+                    android:gravity="center">
+                    <TextView android:id="@+id/unitG" android:layout_width="44dp"
+                        android:layout_height="match_parent" android:text="g" android:textSize="13sp"
+                        android:textColor="#FFFFFF" android:gravity="center"
+                        android:background="@drawable/bg_button_gradient"
+                        android:clickable="true" android:focusable="true"/>
+                    <TextView android:id="@+id/unitPcs" android:layout_width="44dp"
+                        android:layout_height="match_parent" android:text="pcs" android:textSize="13sp"
+                        android:textColor="#7CB87F" android:gravity="center"
+                        android:clickable="true" android:focusable="true"/>
+                    <TextView android:id="@+id/unitMl" android:layout_width="44dp"
+                        android:layout_height="match_parent" android:text="ml" android:textSize="13sp"
+                        android:textColor="#7CB87F" android:gravity="center"
+                        android:clickable="true" android:focusable="true"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView android:id="@+id/per100gLabel" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/per_100g"
+                android:textSize="11sp" android:textColor="#5A8060" android:layout_marginBottom="14dp"/>
+
+            <!-- Macros -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="14dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="@string/calories_label"
+                    android:textSize="14sp" android:textColor="#7CB87F"/>
+                <TextView android:id="@+id/caloriesResult" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="—"
+                    android:textSize="22sp" android:textStyle="bold" android:textColor="#E8F5E9"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="20dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+                    android:background="@drawable/bg_card_rounded_top" android:padding="10dp" android:layout_marginEnd="6dp">
+                    <TextView android:id="@+id/proteinResult" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="—"
+                        android:textSize="16sp" android:textStyle="bold" android:textColor="#4CAF50"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/protein_label" android:textSize="10sp" android:textColor="#7CB87F"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+                    android:background="@drawable/bg_card_rounded_top" android:padding="10dp" android:layout_marginEnd="6dp">
+                    <TextView android:id="@+id/carbsResult" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="—"
+                        android:textSize="16sp" android:textStyle="bold" android:textColor="#FFA726"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/label_carbs" android:textSize="10sp" android:textColor="#7CB87F"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+                    android:background="@drawable/bg_card_rounded_top" android:padding="10dp" android:layout_marginEnd="6dp">
+                    <TextView android:id="@+id/fatResult" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="—"
+                        android:textSize="16sp" android:textStyle="bold" android:textColor="#EF5350"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/label_fat" android:textSize="10sp" android:textColor="#7CB87F"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+                    android:background="@drawable/bg_card_rounded_top" android:padding="10dp">
+                    <TextView android:id="@+id/fiberResult" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="—"
+                        android:textSize="16sp" android:textStyle="bold" android:textColor="#26A69A"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/fiber_label" android:textSize="10sp" android:textColor="#7CB87F"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <Button android:id="@+id/addToIntakeButton" android:layout_width="match_parent"
+                android:layout_height="52dp" android:text="@string/add_to_intake"
+                android:textSize="15sp" android:textColor="#FFFFFF"
+                android:background="@drawable/bg_button_gradient"
+                android:stateListAnimator="@null" android:elevation="0dp"
+                android:layout_marginBottom="10dp"/>
+
+            <Button android:id="@+id/retryButton" android:layout_width="match_parent"
+                android:layout_height="48dp" android:text="@string/scan_again"
+                android:textSize="14sp" android:textColor="#4CAF50"
+                android:background="@drawable/bg_card_rounded_top"
+                android:stateListAnimator="@null" android:elevation="0dp"/>
+        </LinearLayout>
+
+        <!-- VERDICT CARD -->
+        <LinearLayout android:id="@+id/verdictCard" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical"
+            android:layout_marginStart="20dp" android:layout_marginEnd="20dp"
+            android:layout_marginBottom="28dp" android:background="@drawable/bg_verdict_good"
+            android:padding="20dp" android:visibility="gone">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="10dp">
+                <TextView android:id="@+id/verdictIcon" android:layout_width="36dp"
+                    android:layout_height="36dp" android:text="✓" android:textSize="18sp"
+                    android:textStyle="bold" android:gravity="center"
+                    android:background="@drawable/shape_icon_badge"
+                    android:textColor="#4CAF50" android:layout_marginEnd="12dp"/>
+                <TextView android:id="@+id/verdictTitle" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="" android:textSize="16sp"
+                    android:textStyle="bold" android:textColor="#E8F5E9"/>
+            </LinearLayout>
+
+            <TextView android:id="@+id/verdictMessage" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="" android:textSize="13sp"
+                android:textColor="#C8E6C9" android:lineSpacingExtra="4dp" android:layout_marginBottom="14dp"/>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="#1E3321" android:layout_marginBottom="12dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="8dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="✓ " android:textSize="13sp" android:textColor="#4CAF50"/>
+                <TextView android:id="@+id/goodForText" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text=""
+                    android:textSize="13sp" android:textColor="#A5D6A7"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="⚠ " android:textSize="13sp" android:textColor="#FFA726"/>
+                <TextView android:id="@+id/avoidIfText" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text=""
+                    android:textSize="13sp" android:textColor="#FFCC80"/>
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

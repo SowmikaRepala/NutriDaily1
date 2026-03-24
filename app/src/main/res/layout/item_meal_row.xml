@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
+
+    <!-- Green dot indicator -->
+    <View
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:background="@drawable/shape_dot_green"
+        android:layout_marginEnd="12dp"/>
+
+    <!-- Food name -->
+    <TextView
+        android:id="@+id/mealName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Food name"
+        android:textSize="14sp"
+        android:textColor="#E8F5E9"/>
+
+    <!-- Calories -->
+    <TextView
+        android:id="@+id/mealCalories"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0 kcal"
+        android:textSize="13sp"
+        android:textColor="#7CB87F"/>
+
+</LinearLayout>
